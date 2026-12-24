@@ -39,7 +39,25 @@ if (isValid)
 {
     // ============ CALCULATIONS ============
     decimal netSales = grossSales - returnedProducts;
-    // commission (T3)
+    decimal targetAchievement = netSales / monthlyTarget * 100m;
+    decimal commissionRate;
+    if (targetAchievement < 50m)
+    {
+        commissionRate = 0m;
+    }
+    else if (targetAchievement < 100m)
+    {
+        commissionRate = 2m;
+    }
+    else if (targetAchievement < 150m)
+    {
+        commissionRate = 5m;
+    }
+    else
+    {
+        commissionRate = 8m;
+    }
+    decimal originalCommission = netSales * commissionRate / 100m;
     // return rate + penalty (T4)
     // bonus + final compensation (T5)
 
