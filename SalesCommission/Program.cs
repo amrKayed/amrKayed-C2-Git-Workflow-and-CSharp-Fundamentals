@@ -58,7 +58,13 @@ if (isValid)
         commissionRate = 8m;
     }
     decimal originalCommission = netSales * commissionRate / 100m;
-    // return rate + penalty (T4)
+    decimal returnRate = returnedProducts / grossSales * 100m;
+    decimal commissionDeduction = 0m;
+    if (returnRate > 10m)
+    {
+        commissionDeduction = originalCommission * 50m / 100m;
+    }
+    decimal finalCommission = originalCommission - commissionDeduction;
     // bonus + final compensation (T5)
 
     // ============ REPORT ============
