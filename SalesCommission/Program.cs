@@ -68,8 +68,11 @@ if (isValid)
     // bonus + final compensation (T5)
 
     // ============ REPORT ============
-    Console.WriteLine($"Employee Name: {employeeName}");
-    Console.WriteLine($"Net Sales: {netSales}");
+    Console.WriteLine("==================================");
+    Console.WriteLine("           SALES REPORT           ");
+    Console.WriteLine("==================================");
+    Console.WriteLine($"Employee Name        : {employeeName}");
+    Console.WriteLine($"Basic Salary         : {basicSalary:N2} EGP");
 }
 else
 {
